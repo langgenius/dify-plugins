@@ -1,0 +1,10 @@
+{
+  "observedAt": "2026-11-29T17:08:22.067428+00:00",
+  "source": "https://raw.githubusercontent.com/aistudio12/socialmediascraper-mcp/c54ffd5e1b89efcc871c239a6b3c5cdcad216a82/src/socialmediascraper_mcp/openapi.json",
+  "commit": "c54ffd5e1b89efcc871c239a6b3c5cdcad216a82",
+  "specVersion": "2026-11-23.2",
+  "operationCount": 197,
+  "sha256": "e58d0cbcded712fe170c92605f6f15e8758f7ba9efbd29e4ce11a0aaeaae0810",
+  "liveSpecRefresh": "Official website GET returned403; no bypass attempted. Pinned published repo snapshot used.",
+  "paidRequestsMade": 0
+}
