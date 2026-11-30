@@ -1,0 +1,51 @@
+identity:
+  author: aistudio12
+  name: socialmediascraper
+  label:
+    en_US: SocialMediaScraper
+  description:
+    en_US: Offline discovery and optional paid public social-media data queries.
+  icon: icon.png
+  tags:
+  - search
+  - social
+  - utilities
+credentials_for_provider:
+  enable_paid_requests:
+    type: select
+    required: false
+    default: disabled
+    label:
+      en_US: Paid requests
+    options:
+    - value: disabled
+      label:
+        en_US: Disabled (default)
+    - value: enabled
+      label:
+        en_US: Enabled only with customer approval
+  api_key:
+    type: secret-input
+    required: false
+    label:
+      en_US: Customer API key (paid execution only)
+    help:
+      en_US: Keep empty for offline tools. Never paste keys in tool arguments.
+    url: https://socialmediascraper.org/dashboard/
+  process_budget_usd:
+    type: text-input
+    required: false
+    default: '0'
+    label:
+      en_US: Conservative process budget (USD)
+    help:
+      en_US: Snapshot reservations per API key; resets at restart, not a server billing
+        cap.
+tools:
+- tools/search_operations.yaml
+- tools/inspect_operation.yaml
+- tools/preview_request.yaml
+- tools/execute_request.yaml
+extra:
+  python:
+    source: provider/socialmediascraper.py
