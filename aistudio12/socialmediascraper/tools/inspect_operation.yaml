@@ -1,0 +1,24 @@
+identity:
+  name: inspect_operation
+  author: aistudio12
+  label:
+    en_US: Inspect operation
+description:
+  human:
+    en_US: Return input schema, alternative required fields, pagination and published
+      price snapshot without API calls.
+  llm: Return input schema, alternative required fields, pagination and published
+    price snapshot without API calls.
+parameters:
+- name: operation_id
+  type: string
+  required: true
+  label:
+    en_US: Operation ID
+  human_description:
+    en_US: Exact catalog operation ID from search_operations.
+  llm_description: Exact catalog operation ID from search_operations.
+  form: llm
+extra:
+  python:
+    source: tools/inspect_operation.py

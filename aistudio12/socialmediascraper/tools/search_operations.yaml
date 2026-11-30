@@ -1,0 +1,53 @@
+identity:
+  name: search_operations
+  author: aistudio12
+  label:
+    en_US: Search operations
+description:
+  human:
+    en_US: Search the bundled 197-operation snapshot without API calls.
+  llm: Search the bundled 197-operation snapshot without API calls.
+parameters:
+- name: query
+  type: string
+  required: false
+  label:
+    en_US: Search
+  human_description:
+    en_US: Operation ID or summary text.
+  llm_description: Operation ID or summary text.
+  form: llm
+  default: ''
+- name: platform
+  type: string
+  required: false
+  label:
+    en_US: Platform
+  human_description:
+    en_US: Exact platform tag such as instagram, youtube or tiktok.
+  llm_description: Exact platform tag such as instagram, youtube or tiktok.
+  form: llm
+  default: ''
+- name: offset
+  type: number
+  required: false
+  label:
+    en_US: Offset
+  human_description:
+    en_US: Nonnegative catalog result offset.
+  llm_description: Nonnegative catalog result offset.
+  form: llm
+  default: 0
+- name: limit
+  type: number
+  required: false
+  label:
+    en_US: Limit
+  human_description:
+    en_US: Result count from1 to100.
+  llm_description: Result count from1 to100.
+  form: llm
+  default: 20
+extra:
+  python:
+    source: tools/search_operations.py

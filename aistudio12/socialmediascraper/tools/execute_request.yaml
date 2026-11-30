@@ -1,0 +1,79 @@
+identity:
+  name: execute_request
+  author: aistudio12
+  label:
+    en_US: Execute paid request
+description:
+  human:
+    en_US: Execute exactly one paid official API call only after provider opt-in,
+      customer API key, process budget, explicit user approval and matching snapshot
+      price/version. No retries or pagination. Actual prices can change; verify current
+      prices separately.
+  llm: Execute exactly one paid official API call only after provider opt-in, customer
+    API key, process budget, explicit user approval and matching snapshot price/version.
+    No retries or pagination. Actual prices can change; verify current prices separately.
+parameters:
+- name: operation_id
+  type: string
+  required: true
+  label:
+    en_US: Operation ID
+  human_description:
+    en_US: Exact catalog operation ID from search_operations.
+  llm_description: Exact catalog operation ID from search_operations.
+  form: llm
+- name: parameters_json
+  type: string
+  required: true
+  label:
+    en_US: Parameters JSON
+  human_description:
+    en_US: JSON object matching the inspected input schema; never include credentials
+      or headers.
+  llm_description: JSON object matching the inspected input schema; never include
+    credentials or headers.
+  form: llm
+- name: idempotency_key
+  type: string
+  required: true
+  label:
+    en_US: Idempotency key
+  human_description:
+    en_US: 8-128 safe ASCII characters; one key per logical paid request, reused only
+      for external status reconciliation.
+  llm_description: 8-128 safe ASCII characters; one key per logical paid request,
+    reused only for external status reconciliation.
+  form: llm
+- name: confirmed_unit_usd
+  type: string
+  required: true
+  label:
+    en_US: Confirmed unit USD
+  human_description:
+    en_US: User-approved snapshot unit amount from preview_request.
+  llm_description: User-approved snapshot unit amount from preview_request.
+  form: llm
+- name: confirmed_price_version
+  type: string
+  required: true
+  label:
+    en_US: Confirmed price version
+  human_description:
+    en_US: User-approved exact published snapshot price version from preview_request.
+  llm_description: User-approved exact published snapshot price version from preview_request.
+  form: llm
+- name: confirm_paid_request
+  type: boolean
+  required: true
+  label:
+    en_US: I approve this paid request
+  human_description:
+    en_US: Workflow owner must obtain the customer approval and explicitly set true.
+      Default false; not an LLM-inferred parameter.
+  llm_description: Workflow owner must obtain the customer approval and explicitly
+    set true. Default false; not an LLM-inferred parameter.
+  form: form
+  default: false
+extra:
+  python:
+    source: tools/execute_request.py

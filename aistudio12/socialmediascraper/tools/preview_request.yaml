@@ -1,0 +1,68 @@
+identity:
+  name: preview_request
+  author: aistudio12
+  label:
+    en_US: Preview request
+description:
+  human:
+    en_US: Validate a request and estimate snapshot costs without sending any request.
+      Estimates are not live quotes or enforced billing caps.
+  llm: Validate a request and estimate snapshot costs without sending any request.
+    Estimates are not live quotes or enforced billing caps.
+parameters:
+- name: operation_id
+  type: string
+  required: true
+  label:
+    en_US: Operation ID
+  human_description:
+    en_US: Exact catalog operation ID from search_operations.
+  llm_description: Exact catalog operation ID from search_operations.
+  form: llm
+- name: parameters_json
+  type: string
+  required: true
+  label:
+    en_US: Parameters JSON
+  human_description:
+    en_US: JSON object matching the inspected input schema; never include credentials
+      or headers.
+  llm_description: JSON object matching the inspected input schema; never include
+    credentials or headers.
+  form: llm
+- name: idempotency_key
+  type: string
+  required: true
+  label:
+    en_US: Idempotency key
+  human_description:
+    en_US: 8-128 safe ASCII characters; one key per logical paid request, reused only
+      for external status reconciliation.
+  llm_description: 8-128 safe ASCII characters; one key per logical paid request,
+    reused only for external status reconciliation.
+  form: llm
+- name: request_count
+  type: number
+  required: false
+  label:
+    en_US: Request count
+  human_description:
+    en_US: Number of separate requests to estimate, from1 to1000. No pagination is
+      executed.
+  llm_description: Number of separate requests to estimate, from1 to1000. No pagination
+    is executed.
+  form: llm
+  default: 1
+- name: max_total_usd
+  type: string
+  required: false
+  label:
+    en_US: Snapshot budget
+  human_description:
+    en_US: Optional decimal USD budget for comparison only.
+  llm_description: Optional decimal USD budget for comparison only.
+  form: llm
+  default: ''
+extra:
+  python:
+    source: tools/preview_request.py
