@@ -1,0 +1,22 @@
+identity:
+  name: "agentlink_recovery"
+  author: "gareth1953"
+  label:
+    en_US: AgentLink Batch Recovery
+description:
+  human:
+    en_US: "Classify timed-out operations using recorded destination evidence."
+  llm: "Classify timed-out operations using recorded destination evidence."
+parameters:
+  - name: batch
+    type: string
+    required: true
+    label:
+      en_US: Batch evidence (JSON)
+    human_description:
+      en_US: "Classify timed-out operations using recorded destination evidence."
+    llm_description: "JSON object with batch_id, destination, lookup and items. Each item has id, operation_ref and evidence. Use an empty evidence list for unknown outcomes."
+    form: llm
+extra:
+  python:
+    source: tools/agentlink_recovery.py
