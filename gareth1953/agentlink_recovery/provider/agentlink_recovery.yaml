@@ -1,0 +1,15 @@
+identity:
+  author: "gareth1953"
+  name: "agentlink_recovery"
+  label:
+    en_US: AgentLink Batch Recovery
+  description:
+    en_US: "Classify timed-out operations using recorded destination evidence."
+  icon: "icon.svg"
+
+
+tools:
+  - tools/agentlink_recovery.yaml
+extra:
+  python:
+    source: provider/agentlink_recovery.py
