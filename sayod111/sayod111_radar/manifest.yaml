@@ -1,0 +1,29 @@
+version: 0.0.2
+type: plugin
+author: sayod111
+name: sayod111_radar
+label:
+  en_US: Sayod 111 B2B Signal Radar
+description:
+  en_US: Look up previously indexed company signals by domain and return their source and observation time.
+icon: icon.svg
+resource:
+  memory: 134217728
+  permission:
+    tool:
+      enabled: true
+plugins:
+  tools:
+    - provider/sayod111.yaml
+meta:
+  version: 0.0.1
+  arch:
+    - amd64
+    - arm64
+  runner:
+    language: python
+    version: "3.12"
+    entrypoint: main
+privacy: PRIVACY.md
+repo: https://github.com/sayod111/dify-plugin-sayod111
+created_at: 2026-11-26T09:05:17+03:00
