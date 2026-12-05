@@ -1,0 +1,42 @@
+identity:
+  name: audit_domain
+  author: sayod111
+  label:
+    en_US: Get Cached Domain Record
+description:
+  human:
+    en_US: Retrieve an existing company record for an authorized business domain.
+  llm: Returns a previously indexed company record. A cache miss means there is no record available for the requested domain and mode.
+parameters:
+  - name: domain
+    type: string
+    required: true
+    label:
+      en_US: Domain
+    human_description:
+      en_US: Business hostname, for example coros.com
+    llm_description: Business domain to audit without https://
+    form: llm
+  - name: mode
+    type: select
+    required: true
+    default: shopify
+    options:
+      - value: shopify
+        label:
+          en_US: Shopify & Klaviyo
+      - value: trust
+        label:
+          en_US: SaaS Trust Center
+      - value: dmarc
+        label:
+          en_US: DMARC & Email Security
+    label:
+      en_US: Audit Mode
+    human_description:
+      en_US: Select shopify, trust, or dmarc
+    llm_description: Audit mode (shopify, trust, or dmarc)
+    form: form
+extra:
+  python:
+    source: tools/audit_domain.py
