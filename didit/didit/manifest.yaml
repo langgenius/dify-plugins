@@ -1,0 +1,30 @@
+version: 0.0.1
+type: plugin
+author: didit
+name: didit
+label:
+  en_US: Didit
+description:
+  en_US: Read the status of KYC and KYB verification sessions from a Didit workspace.
+icon: didit.png
+created_at: '2026-11-16T00:00:00Z'
+resource:
+  memory: 1048576
+  permission:
+    tool:
+      enabled: true
+plugins:
+  tools:
+    - provider/didit.yaml
+meta:
+  version: 0.0.1
+  arch:
+    - amd64
+    - arm64
+  runner:
+    language: python
+    version: '3.12'
+    entrypoint: main
+privacy: PRIVACY.md
+tags:
+  - business
