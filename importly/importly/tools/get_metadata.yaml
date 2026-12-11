@@ -1,0 +1,31 @@
+identity:
+  name: get_metadata
+  author: importly
+  label:
+    en_US: Get video or audio metadata
+description:
+  human:
+    en_US: Get the title, duration and thumbnail of a link without downloading it. Turn on full metadata for description, uploader, stats and formats.
+  llm: Returns metadata for a video or audio page URL without downloading the media. Basic mode gives title, duration, thumbnail and whether it is live; full mode adds description, uploader, stats, tags and available formats.
+parameters:
+  - name: url
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: Media URL
+    human_description:
+      en_US: Link to the video, episode or audio page.
+    llm_description: The public page URL of the video or audio.
+  - name: full
+    type: boolean
+    required: false
+    form: form
+    default: false
+    label:
+      en_US: Full metadata
+    human_description:
+      en_US: Include description, uploader, stats, tags and formats.
+extra:
+  python:
+    source: tools/get_metadata.py

@@ -1,0 +1,73 @@
+identity:
+  name: import_media
+  author: importly
+  label:
+    en_US: Download a video or audio file
+description:
+  human:
+    en_US: Download the video or audio behind a link and get a direct download URL for the file (valid for 7 days).
+  llm: Downloads the media file at a video or audio page URL (YouTube, TikTok, X, Instagram, podcasts and 1,000+ other sites) and returns a direct download link, title, duration and file size.
+parameters:
+  - name: url
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: Media URL
+    human_description:
+      en_US: Link to the video, episode or audio page.
+    llm_description: The public page URL of the video or audio to download.
+  - name: audio_only
+    type: boolean
+    required: false
+    form: form
+    default: false
+    label:
+      en_US: Audio only
+    human_description:
+      en_US: Download just the audio.
+  - name: video_quality
+    type: select
+    required: false
+    form: form
+    default: 720p
+    options:
+      - value: 360p
+        label:
+          en_US: 360p
+      - value: 480p
+        label:
+          en_US: 480p
+      - value: 720p
+        label:
+          en_US: 720p
+      - value: 1080p
+        label:
+          en_US: 1080p
+      - value: best
+        label:
+          en_US: Best available
+    label:
+      en_US: Video quality
+    human_description:
+      en_US: Highest resolution to download.
+  - name: compatible_codecs
+    type: boolean
+    required: false
+    form: form
+    default: false
+    label:
+      en_US: Plays everywhere (H.264/AAC)
+    human_description:
+      en_US: Prefer H.264 and AAC so the file plays in Safari, on iPhone and in editors, over smaller AV1/VP9 files.
+  - name: max_cost_dollars
+    type: number
+    required: false
+    form: form
+    label:
+      en_US: Max cost (USD)
+    human_description:
+      en_US: Fail with the price instead of downloading if the file would cost more than this.
+extra:
+  python:
+    source: tools/import_media.py
