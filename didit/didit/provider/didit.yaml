@@ -1,0 +1,24 @@
+identity:
+  author: didit
+  name: didit
+  label:
+    en_US: Didit
+  description:
+    en_US: Look up verification session status from a Didit workspace.
+  icon: didit.png
+  tags:
+    - business
+credentials_for_provider:
+  didit_api_key:
+    type: secret-input
+    required: true
+    label:
+      en_US: Didit API key
+    help:
+      en_US: Use a scoped key with read access to sessions. Use a sandbox key for testing.
+    url: https://docs.didit.me/console/api-keys
+tools:
+  - tools/session_status.yaml
+extra:
+  python:
+    source: provider/didit.py

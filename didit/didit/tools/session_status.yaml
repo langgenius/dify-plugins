@@ -1,0 +1,22 @@
+identity:
+  name: session_status
+  author: didit
+  label:
+    en_US: Get Didit session status
+description:
+  human:
+    en_US: Look up one KYC or KYB verification session by its UUID and return its status.
+  llm: Look up a known Didit session UUID and return its current status. Use only a UUID provided by the workflow or user. Do not infer an identity decision or search by personal details.
+parameters:
+  - name: session_id
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: Session UUID
+    human_description:
+      en_US: The Didit verification session UUID from your workflow.
+    llm_description: The full UUID of the existing Didit verification session.
+extra:
+  python:
+    source: tools/session_status.py
