@@ -1,0 +1,37 @@
+version: 0.1.0
+type: plugin
+tags: [rag, agent]
+author: tokenlane
+repo: https://github.com/dpa-plus/dify-tokenlane
+name: tokenlane
+label:
+  en_US: Tokenlane
+  ja_JP: Tokenlane
+  zh_Hans: Tokenlane
+  pt_BR: Tokenlane
+description:
+  en_US: Tokenlane chat and embedding models for business workspaces
+  ja_JP: Tokenlane chat and embedding models for business workspaces
+  zh_Hans: Tokenlane chat and embedding models for business workspaces
+  pt_BR: Tokenlane chat and embedding models for business workspaces
+icon: icon.svg
+icon_dark: icon-dark.svg
+resource:
+  memory: 268435456
+  permission: {}
+plugins:
+  models:
+    - provider/tokenlane.yaml
+meta:
+  version: 0.1.0
+  arch:
+    - amd64
+    - arm64
+  runner:
+    language: python
+    version: "3.12"
+    entrypoint: main
+  minimum_dify_version: null
+created_at: 2026-12-14T15:03:02.746719+01:00
+privacy: PRIVACY.md
+verified: false
