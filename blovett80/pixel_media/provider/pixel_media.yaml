@@ -1,0 +1,24 @@
+identity:
+  author: blovett80
+  name: pixel_media
+  label:
+    en_US: PixelDojo and Pixel Router
+  description:
+    en_US: Generate images or videos and check receipts.
+  icon: icon.svg
+  tags: [image, videos]
+credentials_for_provider:
+  api_key:
+    type: secret-input
+    required: true
+    label:
+      en_US: PixelDojo or Pixel Router API key
+    placeholder:
+      en_US: Use one provider per credential
+    help:
+      en_US: Keys starting with pr_ use Pixel Router. Other keys use PixelDojo.
+    url: https://github.com/blovett80/pixel-media-dify#credentials
+tools: [tools/generate.yaml, tools/status.yaml]
+extra:
+  python:
+    source: provider/pixel_media.py
