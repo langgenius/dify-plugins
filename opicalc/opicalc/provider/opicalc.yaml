@@ -1,0 +1,27 @@
+identity:
+  author: opicalc
+  name: opicalc
+  label:
+    en_US: OpiCalc
+  description:
+    en_US: Clinical reference lookups through the OpiCalc API.
+  icon: icon.svg
+  tags:
+    - medical
+credentials_for_provider:
+  api_key:
+    type: secret-input
+    required: true
+    label:
+      en_US: OpiCalc API key
+    placeholder:
+      en_US: Enter your OpiCalc API key
+    help:
+      en_US: Create a key in the OpiCalc developer portal.
+    url: https://www.opicalc.com/developers
+tools:
+  - tools/drug_search.yaml
+  - tools/interaction_lookup.yaml
+extra:
+  python:
+    source: provider/opicalc.py

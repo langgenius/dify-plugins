@@ -1,0 +1,20 @@
+identity:
+  name: drug_search
+  author: opicalc
+  label:
+    en_US: Drug reference search
+description:
+  human:
+    en_US: Search the OpiCalc structured drug reference catalog.
+  llm: Search the OpiCalc structured drug reference catalog.
+parameters:
+  - name: query
+    type: string
+    required: true
+    label:
+      en_US: Drug name
+    llm_description: Drug name only. Do not include patient identifiers.
+    form: llm
+extra:
+  python:
+    source: tools/drug_search.py

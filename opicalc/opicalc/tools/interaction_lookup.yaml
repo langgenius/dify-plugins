@@ -1,0 +1,27 @@
+identity:
+  name: interaction_lookup
+  author: opicalc
+  label:
+    en_US: Drug interaction lookup
+description:
+  human:
+    en_US: Look up a pair of drugs in the OpiCalc interaction reference. No match does not establish safety.
+  llm: Look up a pair of drugs in the OpiCalc interaction reference. No match does not establish safety.
+parameters:
+  - name: drug1
+    type: string
+    required: true
+    label:
+      en_US: First drug name
+    llm_description: First drug name only. Do not include patient identifiers.
+    form: llm
+  - name: drug2
+    type: string
+    required: true
+    label:
+      en_US: Second drug name
+    llm_description: Second drug name only. Do not include patient identifiers.
+    form: llm
+extra:
+  python:
+    source: tools/interaction_lookup.py
