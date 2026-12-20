@@ -1,0 +1,80 @@
+identity:
+  name: "multimind_orchestrator"
+  author: "vmalychenko007-bit"
+  label:
+    en_US: "MultiMind Orchestrator"
+    zh_Hans: "MultiMind 多智能体编排器"
+    pt_BR: "Orquestrador MultiMind"
+    ja_JP: "MultiMind オーケストレーター"
+description:
+  human:
+    en_US: "Executes a directed acyclic graph (DAG) of AI agents sequentially, passing parent outputs as context to child agents."
+    zh_Hans: "按拓扑顺序执行有向无环图（DAG）中的 AI 智能体，并将父节点的输出作为上下文传递给子节点。"
+    pt_BR: "Executa um grafo acíclico dirigido (DAG) de agentes de IA em ordem topológica."
+    ja_JP: "AI エージェントの有向非巡回グラフ（DAG）をトポロジカル順序で実行します。"
+  llm: "Orchestrates multiple AI agents defined in a DAG JSON structure to solve a complex task step-by-step."
+parameters:
+  - name: task
+    type: string
+    required: true
+    label:
+      en_US: "Task / User Prompt"
+      zh_Hans: "任务内容"
+      pt_BR: "Tarefa"
+      ja_JP: "タスク"
+    human_description:
+      en_US: "The main task or question to be solved by the multi-agent workflow."
+      zh_Hans: "需要由多智能体工作流解决的主要任务。"
+      pt_BR: "A tarefa principal a ser resolvida pelo fluxo de agentes."
+      ja_JP: "マルチエージェントワークフローで解決するメインタスク。"
+    llm_description: "The input task or question for the multi-agent pipeline."
+    form: llm
+  - name: workflow_json
+    type: string
+    required: true
+    label:
+      en_US: "Workflow JSON (nodes & edges)"
+      zh_Hans: "工作流 JSON（节点与连线）"
+      pt_BR: "JSON do Fluxo (nodes e edges)"
+      ja_JP: "ワークフロー JSON"
+    human_description:
+      en_US: "JSON string containing 'nodes' (id, name, model, system_prompt) and 'edges' ([source_id, target_id])."
+      zh_Hans: "包含 'nodes' 和 'edges' 的 JSON 字符串。"
+      pt_BR: "String JSON contendo 'nodes' e 'edges'."
+      ja_JP: "'nodes' と 'edges' を含む JSON 文字列。"
+    llm_description: "JSON string defining the agent nodes and directed edges."
+    form: form
+  - name: api_key
+    type: secret-input
+    required: true
+    label:
+      en_US: "LLM API Key"
+      zh_Hans: "LLM API 密钥"
+      pt_BR: "Chave de API LLM"
+      ja_JP: "LLM API キー"
+    human_description:
+      en_US: "API key for your OpenAI-compatible provider (OpenAI, Groq, DeepSeek, OpenRouter)."
+      zh_Hans: "OpenAI 兼容接口的 API 密钥。"
+      pt_BR: "Chave de API para o provedor compatível com OpenAI."
+      ja_JP: "OpenAI 互換プロバイダーの API キー。"
+    llm_description: "API key for authenticating LLM requests."
+    form: form
+  - name: base_url
+    type: string
+    required: false
+    default: "https://openai.com"
+    label:
+      en_US: "API Base URL"
+      zh_Hans: "API 基础地址"
+      pt_BR: "URL Base da API"
+      ja_JP: "API ベース URL"
+    human_description:
+      en_US: "Base URL of the OpenAI-compatible API (e.g., https://openai.com or https://groq.com)."
+      zh_Hans: "OpenAI 兼容 API 的基础 URL。"
+      pt_BR: "URL base da API compatível com OpenAI."
+      ja_JP: "OpenAI 互換 API のベース URL。"
+    llm_description: "Base URL for the chat completions endpoint."
+    form: form
+extra:
+  python:
+    source: tools/multimind_orchestrator.py
