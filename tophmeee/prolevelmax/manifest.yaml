@@ -1,0 +1,36 @@
+version: 0.0.1
+type: plugin
+author: tophmeee
+name: prolevelmax
+label:
+  en_US: ProLevelMax
+  zh_Hans: ProLevelMax
+description:
+  en_US: Search public posts and videos or read comments on Reddit, YouTube and TikTok. Preview the price before using prepaid ProLevelMax credit.
+  zh_Hans: 搜索 Reddit、YouTube 和 TikTok 公开内容，读取评论。默认先查价，获批后使用 ProLevelMax 预付余额。
+icon: icon.svg
+created_at: "2026-12-21T20:00:00Z"
+repo: https://github.com/tophmeee/dify-plugins/tree/main/tophmeee/prolevelmax
+contact: toph@prolevelmax.com
+privacy: PRIVACY.md
+tags:
+  - search
+resource:
+  memory: 268435456
+  permission: {}
+network:
+  domains:
+    - prolevelmax.com
+plugins:
+  tools:
+    - provider.yaml
+meta:
+  version: 0.0.1
+  minimum_dify_version: 1.9.0
+  arch:
+    - amd64
+    - arm64
+  runner:
+    language: python
+    version: "3.12"
+    entrypoint: main

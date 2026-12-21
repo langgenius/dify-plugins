@@ -1,0 +1,32 @@
+identity:
+  author: tophmeee
+  name: prolevelmax
+  label:
+    en_US: ProLevelMax
+    zh_Hans: ProLevelMax
+  description:
+    en_US: Search posts and read public comments on Reddit, YouTube and TikTok with an upfront quote.
+    zh_Hans: 先查价，再搜索 Reddit、YouTube 和 TikTok 公开内容或读取评论。
+  icon: icon.svg
+  tags:
+    - search
+credentials_for_provider:
+  api_key:
+    type: secret-input
+    required: true
+    label:
+      en_US: ProLevelMax API key
+      zh_Hans: ProLevelMax API 密钥
+    placeholder:
+      en_US: Paste the key here
+      zh_Hans: 在此粘贴密钥
+    help:
+      en_US: Create a dedicated key with spending limits in the ProLevelMax dashboard.
+      zh_Hans: 在 ProLevelMax 控制台创建专用密钥并设置消费限额。
+    url: https://prolevelmax.com/dashboard
+tools:
+  - search.yaml
+  - comments.yaml
+extra:
+  python:
+    source: provider.py
