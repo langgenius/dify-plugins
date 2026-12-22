@@ -1,0 +1,23 @@
+identity:
+  author: usehumanless
+  name: humanless
+  label:
+    en_US: Humanless
+  description:
+    en_US: Test email delivery in staging workflows.
+  icon: icon.svg
+credentials_for_provider:
+  api_key:
+    type: secret-input
+    required: true
+    label:
+      en_US: Humanless API key
+    help:
+      en_US: Use a key with read access. Creating an inbox also requires create access.
+    url: https://app.usehumanless.com/?via=dify
+tools:
+  - tools/create_inbox.yaml
+  - tools/check_delivery.yaml
+extra:
+  python:
+    source: provider/humanless.py

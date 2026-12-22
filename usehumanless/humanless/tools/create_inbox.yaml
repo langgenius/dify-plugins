@@ -1,0 +1,15 @@
+identity:
+  name: create_inbox
+  author: usehumanless
+  label:
+    en_US: Create a test inbox
+description:
+  human:
+    en_US: Create one email-only inbox for a staging test. Expires after one hour.
+      Uses plan allowance or prepaid credits.
+  llm: Create one email-only inbox for a staging test. Expires after one hour. Uses
+    plan allowance or prepaid credits.
+parameters: []
+extra:
+  python:
+    source: tools/create_inbox.py
