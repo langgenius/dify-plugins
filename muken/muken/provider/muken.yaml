@@ -1,0 +1,46 @@
+provider: muken
+label:
+  en_US: Muken
+  zh_Hans: Muken
+description:
+  en_US: Qwen4, DeepSeek Flash and Muse Glimmer with adjustable reasoning effort.
+  zh_Hans: 支持 Qwen4、DeepSeek Flash 和 Muse Glimmer。可调整 Muse Glimmer 的推理强度。
+icon_small:
+  en_US: icon.svg
+icon_large:
+  en_US: icon.svg
+background: "#ffffff"
+help:
+  title:
+    en_US: Get a Muken project API key
+    zh_Hans: 获取 Muken 项目 API 密钥
+  url:
+    en_US: https://muken.ai/docs/getting-started/quickstart
+supported_model_types: [llm]
+configurate_methods: [predefined-model]
+provider_credential_schema:
+  credential_form_schemas:
+    - variable: api_key
+      type: secret-input
+      required: true
+      label:
+        en_US: Muken project API key
+        zh_Hans: Muken 项目 API 密钥
+    - variable: policy_ids
+      type: text-input
+      required: false
+      label:
+        en_US: Additional policy IDs (comma-separated)
+        zh_Hans: 附加策略 ID（用英文逗号分隔）
+      placeholder:
+        en_US: pol_first, pol_second
+models:
+  llm:
+    predefined:
+      - models/llm/*.yaml
+    position: models/llm/_position.yaml
+extra:
+  python:
+    provider_source: provider/muken.py
+    model_sources:
+      - models/llm/llm.py

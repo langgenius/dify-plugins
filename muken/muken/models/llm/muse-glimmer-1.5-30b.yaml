@@ -1,0 +1,39 @@
+model: muse-glimmer-1.5-30b
+label:
+  en_US: Muse Glimmer 1.5 30B Abliterated
+  zh_Hans: Muse Glimmer 1.5 30B 去拒答版
+model_type: llm
+features: [tool-call, multi-tool-call, stream-tool-call]
+model_properties:
+  mode: chat
+  context_size: 1048576
+parameter_rules:
+  - name: max_tokens
+    use_template: max_tokens
+    type: int
+    min: 1
+    max: 32768
+    default: 4096
+  - name: temperature
+    use_template: temperature
+    type: float
+    min: 0
+    max: 2
+  - name: reasoning_effort
+    label: {en_US: Reasoning effort, zh_Hans: 推理强度}
+    type: string
+    options: [low, medium, high, xhigh]
+    help:
+      en_US: Muse always reasons. Higher effort can use more output tokens.
+      zh_Hans: Muse 始终启用推理。提高推理强度可能会消耗更多输出 token。
+  - name: prompt_cache_key
+    label: {en_US: Prompt cache key, zh_Hans: 提示词缓存键}
+    type: string
+    help:
+      en_US: Use one opaque ID per conversation or agent run. Do not include personal data.
+      zh_Hans: 请为每个会话或每次智能体运行指定一个独立的、无实际含义的 ID。请勿在 ID 中包含个人信息。
+pricing:
+  input: "0.125"
+  output: "1.00"
+  unit: "0.000001"
+  currency: USD
