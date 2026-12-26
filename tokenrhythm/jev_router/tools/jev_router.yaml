@@ -1,0 +1,37 @@
+identity:
+  name: jev_router
+  author: tokenrhythm
+  label:
+    en_US: Select model tier
+    zh_Hans: 判断模型档位
+description:
+  human:
+    en_US: Choose a tier and branch on the returned text. A task excerpt is sent to TokenRhythm.
+    zh_Hans: 把任务片段发送到基元律动，根据返回的档位文本进行分支。
+  llm: Use only when authorized to send a task excerpt to TokenRhythm for a paid routing decision.
+parameters:
+  - name: task
+    type: string
+    required: true
+    label:
+      en_US: Task
+      zh_Hans: 任务描述
+    human_description:
+      en_US: Current task only, excluding credentials, history, attachments and tools.
+      zh_Hans: 仅输入当前任务，不要包含密钥、历史或工具结果。
+    llm_description: Sanitized task text.
+    form: llm
+  - name: tiers
+    type: string
+    required: true
+    default: "c0,c2"
+    label:
+      en_US: Eligible tiers
+      zh_Hans: 可选档位
+    human_description:
+      en_US: Two to four comma-separated choices from c0, c1, c2, c3.
+      zh_Hans: 从 c0、c1、c2、c3 中选择两至四档，逗号分隔。
+    form: form
+extra:
+  python:
+    source: tools/jev_router.py
