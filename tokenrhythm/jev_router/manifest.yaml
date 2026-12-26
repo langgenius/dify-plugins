@@ -1,0 +1,28 @@
+version: 0.2.0
+type: plugin
+author: tokenrhythm
+name: jev_router
+label:
+  en_US: JEV Router
+  zh_Hans: JEV 智能选模
+description:
+  en_US: Select a model tier for conditional workflow routing with TokenRhythm JEV.
+  zh_Hans: 使用基元律动 JEV 为工作流选择模型档位。
+icon: icon.svg
+resource:
+  memory: 268435456
+  permission: {}
+plugins:
+  tools:
+    - provider/jev_router.yaml
+meta:
+  version: 0.0.1
+  arch: [amd64, arm64]
+  runner:
+    language: python
+    version: "3.12"
+    entrypoint: main
+  minimum_dify_version: "1.0.0"
+created_at: 2026-12-26T23:18:39+08:00
+privacy: PRIVACY.md
+verified: false

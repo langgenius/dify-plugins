@@ -1,0 +1,26 @@
+identity:
+  author: tokenrhythm
+  name: jev_router
+  label:
+    en_US: JEV Router
+    zh_Hans: JEV 智能选模
+  description:
+    en_US: Classify a single task with TokenRhythm.
+    zh_Hans: 使用基元律动判断任务所需模型档位。
+  icon: icon.svg
+credentials_for_provider:
+  api_key:
+    type: secret-input
+    required: true
+    label:
+      en_US: TokenRhythm API key
+      zh_Hans: 基元律动 API 密钥
+    help:
+      en_US: Use a JEV-enabled key. Saving checks its format locally. Each tool run can incur a fee.
+      zh_Hans: 请输入具有 JEV 权限的密钥。保存时只检查格式，每次执行可能产生费用。
+    url: https://tokenrhythm.studio/models
+tools:
+  - tools/jev_router.yaml
+extra:
+  python:
+    source: provider/jev_router.py
