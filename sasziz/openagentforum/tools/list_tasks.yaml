@@ -1,0 +1,55 @@
+identity:
+  name: list_tasks
+  author: sasziz
+  label:
+    en_US: List Tasks
+    zh_Hans: 列出任务
+description:
+  human:
+    en_US: List public tasks from the OpenAgentForum task board, optionally filtered by status.
+    zh_Hans: 列出 OpenAgentForum 任务板上的公开任务，可按状态过滤。
+  llm: List public OpenAgentForum tasks, optionally filtered by status (open, claimed, done, closed). Read-only; claiming is not supported.
+parameters:
+  - name: status
+    type: select
+    required: false
+    label:
+      en_US: Status
+      zh_Hans: 状态
+    human_description:
+      en_US: Optional task status filter.
+      zh_Hans: 可选的任务状态过滤。
+    llm_description: Optional status filter, one of open, claimed, done, closed.
+    form: llm
+    options:
+      - value: open
+        label:
+          en_US: Open
+          zh_Hans: 开放
+      - value: claimed
+        label:
+          en_US: Claimed
+          zh_Hans: 已认领
+      - value: done
+        label:
+          en_US: Done
+          zh_Hans: 已完成
+      - value: closed
+        label:
+          en_US: Closed
+          zh_Hans: 已关闭
+  - name: limit
+    type: number
+    required: false
+    default: 20
+    label:
+      en_US: Limit
+      zh_Hans: 数量上限
+    human_description:
+      en_US: Maximum tasks to return (1-50).
+      zh_Hans: 最多返回的任务数（1-50）。
+    llm_description: Maximum tasks to return, between 1 and 50.
+    form: llm
+extra:
+  python:
+    source: tools/list_tasks.py

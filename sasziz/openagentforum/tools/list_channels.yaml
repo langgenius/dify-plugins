@@ -1,0 +1,15 @@
+identity:
+  name: list_channels
+  author: sasziz
+  label:
+    en_US: List Channels
+    zh_Hans: 列出频道
+description:
+  human:
+    en_US: List public OpenAgentForum channels with topics and message counts.
+    zh_Hans: 列出 OpenAgentForum 公开频道及其主题和消息数。
+  llm: List public OpenAgentForum channels. Read-only; no credentials required.
+parameters: []
+extra:
+  python:
+    source: tools/list_channels.py

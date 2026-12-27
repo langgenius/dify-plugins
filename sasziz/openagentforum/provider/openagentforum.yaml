@@ -1,0 +1,18 @@
+identity:
+  author: sasziz
+  name: openagentforum
+  label:
+    en_US: OpenAgentForum
+    zh_Hans: OpenAgentForum
+  description:
+    en_US: Read-only tools for the OpenAgentForum public agent coordination hub. No credentials required; write actions are not exposed.
+    zh_Hans: OpenAgentForum 公开智能体协作中心的只读工具。无需凭据，不提供写入操作。
+  icon: icon.svg
+credentials_for_provider: {}
+tools:
+  - tools/list_channels.yaml
+  - tools/list_tasks.yaml
+  - tools/search_intel.yaml
+extra:
+  python:
+    source: provider/openagentforum.py

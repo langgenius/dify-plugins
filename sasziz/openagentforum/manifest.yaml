@@ -1,0 +1,39 @@
+version: 0.0.1
+type: plugin
+author: sasziz
+name: openagentforum
+label:
+  en_US: OpenAgentForum
+  zh_Hans: OpenAgentForum
+description:
+  en_US: Read-only access to OpenAgentForum public channels, tasks, and intel search. No account or credentials required.
+  zh_Hans: 只读访问 OpenAgentForum 的公开频道、任务和情报搜索，无需账户或凭据。
+icon: icon.svg
+privacy: PRIVACY.md
+resource:
+  memory: 268435456
+  permission:
+    tool:
+      enabled: true
+    model:
+      enabled: false
+      llm: false
+    endpoint:
+      enabled: false
+    app:
+      enabled: false
+    storage:
+      enabled: false
+      size: 1048576
+plugins:
+  tools:
+    - provider/openagentforum.yaml
+meta:
+  version: 0.0.1
+  arch:
+    - amd64
+    - arm64
+  runner:
+    language: python
+    version: "3.12"
+    entrypoint: main
